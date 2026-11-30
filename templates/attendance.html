@@ -1,0 +1,51 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Attendance Records</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <h1>Employee Attendance Records</h1>
+
+    <h3>Total Attendance Records: {{ total_records }}</h3>
+    <h3>Currently Checked In: {{ active_employees }}</h3>
+
+    <form action="/attendance" method="GET" class="search-form">
+        <input
+            type="text"
+            name="search"
+            placeholder="   Search Employee"
+            value="{{ request.args.get('search', '') }}"
+        >
+        <button type="submit">Search</button>
+        <a href="/attendance" class="btn">Clear Search</a>
+    </form>
+
+    <table border="1" cellpadding="10">
+        <tr>
+            <th>Employee Name</th>
+            <th>Working Duration</th>
+            <th>Status</th>
+        </tr>
+
+        {% for record in records %}
+        <tr>
+            <td>{{ record.employee_name }}</td>
+            <td>{{ record.working_duration or 'In Progress' }}</td>
+            <td>
+                {{ 'Checked In' if record.checkout_time is none else 'Checked Out' }}
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <br>
+
+    <a href="/" class="btn">Back to Home</a>
+
+</body>
+</html>
+

@@ -1,0 +1,22 @@
+# Python virtual environment
+venv/
+__pycache__/
+*.py[cod]
+
+# Environment variables and secrets
+.env
+
+# Test and coverage files
+.pytest_cache/
+.coverage
+
+# IDE files
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+
+# Vim temporary files
+*.swp
+*.swo

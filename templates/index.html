@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Management System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <h1>Employee Management System</h1>
+
+    <h2>Welcome to Employee Attendance Portal</h2>
+
+    <p>Manage your daily office attendance here.</p>
+
+<form action="/checkin" method="POST">
+	<input type="text" name="employee_name" placeholder="Enter Employee Name" required>
+    <button type="submit">Check In</button>
+</form>
+
+<form action="/checkout" method="POST">
+	<input type="text" name="employee_name" placeholder="Enter Employee Name" required>
+    <button type="submit">Check Out</button>
+    <br>
+<div class="flash-container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    	{% for category, message in messages %}
+            <div class="alert {{ category }}">
+                {{ message }}
+            </div>
+    	{% endfor %}
+    {% endwith %}	
+</div>
+<a href="/attendance" class="btn">View Attendance Records</a>
+</form>
+<script>
+    setTimeout(function() {
+        const messages = document.querySelectorAll('.alert');
+
+        messages.forEach(function(message) {
+            message.style.transition = "opacity 0.5s";
+            message.style.opacity = "0";
+
+            setTimeout(function() {
+                message.remove();
+            }, 500);
+        });
+
+    }, 2000);
+</script>
+</body>
+</html>
